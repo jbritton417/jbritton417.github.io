@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Tesla OAuth callback</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 42rem;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
+    }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+    }
+    .field { margin: 1.25rem 0; }
+    label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+  </style>
+</head>
+<body>
+  <h1>Tesla OAuth callback</h1>
+  <p>Copy this code and paste it to your assistant. It expires in a few minutes.</p>
+
+  <div class="field">
+    <label for="query">Full query string</label>
+    <textarea id="query" readonly rows="4"></textarea>
+  </div>
+
+  <div class="field">
+    <label for="code">code</label>
+    <textarea id="code" readonly rows="3"></textarea>
+  </div>
+
+  <div class="field">
+    <label for="state">state</label>
+    <textarea id="state" readonly rows="2"></textarea>
+  </div>
+
+  <script>
+    (function () {
+      var search = window.location.search || "";
+      var params = new URLSearchParams(search);
+      document.getElementById("query").value = search;
+      document.getElementById("code").value = params.get("code") || "";
+      document.getElementById("state").value = params.get("state") || "";
+    })();
+  </script>
+</body>
+</html>
